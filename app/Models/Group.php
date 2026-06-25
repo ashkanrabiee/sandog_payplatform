@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\GroupMemberStatus;
 use App\Enums\GroupStatus;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -27,10 +28,10 @@ class Group extends Model
     protected function casts(): array
     {
         return [
-            'capacity'             => 'integer',
+            'capacity' => 'integer',
             'monthly_contribution' => 'decimal:2',
-            'loan_amount'          => 'decimal:2',
-            'status'               => GroupStatus::class,
+            'loan_amount' => 'decimal:2',
+            'status' => GroupStatus::class,
         ];
     }
 
@@ -42,7 +43,7 @@ class Group extends Model
     public function approvedMembers(): HasMany
     {
         return $this->hasMany(GroupMember::class)
-            ->where('status', \App\Enums\GroupMemberStatus::Approved->value);
+            ->where('status', GroupMemberStatus::Approved->value);
     }
 
     public function cycles(): HasMany

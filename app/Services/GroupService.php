@@ -26,19 +26,19 @@ class GroupService
             $contribution = (float) $data['monthly_contribution'];
 
             $group = Group::create([
-                'name'                 => $data['name'],
-                'slug'                 => Str::slug($data['name']).'-'.Str::random(6),
-                'description'          => $data['description'] ?? null,
-                'capacity'             => $capacity,
+                'name' => $data['name'],
+                'slug' => Str::slug($data['name']).'-'.Str::random(6),
+                'description' => $data['description'] ?? null,
+                'capacity' => $capacity,
                 'monthly_contribution' => $contribution,
                 // Business invariant: loan_amount = capacity × monthly_contribution.
-                'loan_amount'          => $capacity * $contribution,
-                'status'               => GroupStatus::Forming,
-                'created_by'           => $actor->id,
+                'loan_amount' => $capacity * $contribution,
+                'status' => GroupStatus::Forming,
+                'created_by' => $actor->id,
             ]);
 
             $this->auditService->log('group.created', $group, $actor, [
-                'capacity'     => $capacity,
+                'capacity' => $capacity,
                 'contribution' => $contribution,
             ]);
 
@@ -89,9 +89,9 @@ class GroupService
 
         return DB::transaction(function () use ($group, $user): GroupMember {
             $member = GroupMember::create([
-                'group_id'  => $group->id,
-                'user_id'   => $user->id,
-                'status'    => GroupMemberStatus::Pending,
+                'group_id' => $group->id,
+                'user_id' => $user->id,
+                'status' => GroupMemberStatus::Pending,
                 'joined_at' => now(),
             ]);
 
@@ -121,7 +121,7 @@ class GroupService
                 }
 
                 $record->update([
-                    'status'      => GroupMemberStatus::Approved,
+                    'status' => GroupMemberStatus::Approved,
                     'approved_at' => now(),
                     'approved_by' => $admin->id,
                 ]);

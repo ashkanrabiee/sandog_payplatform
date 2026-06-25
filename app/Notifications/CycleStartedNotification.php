@@ -34,10 +34,10 @@ class CycleStartedNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'         => 'cycle_started',
-            'cycle_id'     => $this->cycle->id,
+            'type' => 'cycle_started',
+            'cycle_id' => $this->cycle->id,
             'cycle_number' => $this->cycle->cycle_number,
-            'message'      => "دوره {$this->cycle->cycle_number} آغاز شد.",
+            'message' => "دوره {$this->cycle->cycle_number} آغاز شد.",
         ];
     }
 }

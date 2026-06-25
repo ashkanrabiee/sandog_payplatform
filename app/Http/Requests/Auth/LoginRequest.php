@@ -17,7 +17,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email'    => ['required', 'email'],
+            'email' => ['required', 'email'],
             'password' => ['required', 'string'],
         ];
     }
@@ -28,8 +28,8 @@ class LoginRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'email.required'    => 'وارد کردن ایمیل الزامی است.',
-            'email.email'       => 'فرمت ایمیل نامعتبر است.',
+            'email.required' => 'وارد کردن ایمیل الزامی است.',
+            'email.email' => 'فرمت ایمیل نامعتبر است.',
             'password.required' => 'وارد کردن رمز عبور الزامی است.',
         ];
     }

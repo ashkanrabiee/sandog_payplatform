@@ -30,11 +30,11 @@ class Payment extends Model
     protected function casts(): array
     {
         return [
-            'amount'         => 'decimal:2',
-            'due_date'       => 'date',
-            'paid_at'        => 'datetime',
-            'confirmed_at'   => 'datetime',
-            'status'         => PaymentStatus::class,
+            'amount' => 'decimal:2',
+            'due_date' => 'date',
+            'paid_at' => 'datetime',
+            'confirmed_at' => 'datetime',
+            'status' => PaymentStatus::class,
             'payment_method' => PaymentMethod::class,
         ];
     }

@@ -16,15 +16,15 @@ class GroupAnalyticsResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'total_groups'        => $this->resource['total_groups'],
-            'active_groups'       => $this->resource['active_groups'],
-            'completed_groups'    => $this->resource['completed_groups'],
-            'total_users'         => $this->resource['total_users'],
-            'total_payments'      => $this->resource['total_payments'],
-            'paid_payments'       => $this->resource['paid_payments'],
-            'overdue_payments'    => $this->resource['overdue_payments'],
+            'total_groups' => $this->resource['total_groups'],
+            'active_groups' => $this->resource['active_groups'],
+            'completed_groups' => $this->resource['completed_groups'],
+            'total_users' => $this->resource['total_users'],
+            'total_payments' => $this->resource['total_payments'],
+            'paid_payments' => $this->resource['paid_payments'],
+            'overdue_payments' => $this->resource['overdue_payments'],
             'total_contributions' => $this->resource['total_contributions'],
-            'total_loans'         => $this->resource['total_loans'],
+            'total_loans' => $this->resource['total_loans'],
         ];
     }
 }

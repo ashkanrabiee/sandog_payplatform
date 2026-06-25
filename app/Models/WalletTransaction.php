@@ -34,10 +34,10 @@ class WalletTransaction extends Model
     protected function casts(): array
     {
         return [
-            'amount'        => 'decimal:2',
+            'amount' => 'decimal:2',
             'balance_after' => 'decimal:2',
-            'type'          => TransactionType::class,
-            'direction'     => TransactionDirection::class,
+            'type' => TransactionType::class,
+            'direction' => TransactionDirection::class,
         ];
     }
 

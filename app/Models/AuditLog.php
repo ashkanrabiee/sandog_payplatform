@@ -32,7 +32,7 @@ class AuditLog extends Model
         return [
             'old_snapshot' => 'array',
             'new_snapshot' => 'array',
-            'metadata'     => 'array',
+            'metadata' => 'array',
         ];
     }
 

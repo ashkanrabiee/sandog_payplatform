@@ -19,13 +19,13 @@ class AuthService
     {
         return DB::transaction(function () use ($data): User {
             $user = User::create([
-                'name'        => $data['name'],
+                'name' => $data['name'],
                 'national_id' => $data['national_id'],
-                'phone'       => $data['phone'],
-                'email'       => $data['email'],
-                'role'        => UserRole::Member,
-                'is_active'   => true,
-                'password'    => $data['password'],
+                'phone' => $data['phone'],
+                'email' => $data['email'],
+                'role' => UserRole::Member,
+                'is_active' => true,
+                'password' => $data['password'],
             ]);
 
             $this->auditService->log('user.registered', $user, $user, [

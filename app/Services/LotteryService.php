@@ -65,15 +65,15 @@ class LotteryService
     private function assertWinnerNotSelected(Cycle $cycle): void
     {
         if ($cycle->winner_user_id !== null) {
-            throw new WinnerAlreadySelectedException();
+            throw new WinnerAlreadySelectedException;
         }
     }
 
     private function recordWinner(Cycle $cycle, User $winner, User $admin, WinnerSelectionMethod $method): void
     {
         $cycle->update([
-            'winner_user_id'          => $winner->id,
-            'winner_selected_at'      => now(),
+            'winner_user_id' => $winner->id,
+            'winner_selected_at' => now(),
             'winner_selection_method' => $method,
         ]);
 
@@ -92,10 +92,10 @@ class LotteryService
 
         $this->auditService->log($action, $cycle, $admin, [
             'winner_user_id' => $winner->id,
-            'method'         => $method->value,
-            'loan_amount'    => $cycle->group->loan_amount,
+            'method' => $method->value,
+            'loan_amount' => $cycle->group->loan_amount,
         ], null, [
-            'winner_user_id'          => $winner->id,
+            'winner_user_id' => $winner->id,
             'winner_selection_method' => $method->value,
         ]);
 

@@ -17,7 +17,7 @@ class WalletController extends ApiController
         $this->authorize('view', $user);
 
         return $this->success([
-            'balance'  => $this->walletService->getBalance($user),
+            'balance' => $this->walletService->getBalance($user),
             'currency' => 'IRR',
         ]);
     }

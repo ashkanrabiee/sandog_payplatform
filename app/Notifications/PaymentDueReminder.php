@@ -35,11 +35,11 @@ class PaymentDueReminder extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'       => 'payment_due_reminder',
+            'type' => 'payment_due_reminder',
             'payment_id' => $this->payment->id,
-            'amount'     => $this->payment->amount,
-            'due_date'   => $this->payment->due_date?->toDateString(),
-            'message'    => 'یادآوری: موعد پرداخت قسط شما نزدیک است.',
+            'amount' => $this->payment->amount,
+            'due_date' => $this->payment->due_date?->toDateString(),
+            'message' => 'یادآوری: موعد پرداخت قسط شما نزدیک است.',
         ];
     }
 }

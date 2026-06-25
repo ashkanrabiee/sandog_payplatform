@@ -13,7 +13,7 @@ enum UserRole: string
         return match ($this) {
             self::SuperAdmin => 'مدیر کل',
             self::GroupAdmin => 'مدیر گروه',
-            self::Member     => 'عضو',
+            self::Member => 'عضو',
         };
     }
 }

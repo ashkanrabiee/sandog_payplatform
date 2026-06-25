@@ -28,7 +28,7 @@ class DecideMemberRequest extends FormRequest
     {
         return [
             'action.required' => 'مشخص کردن نوع تصمیم الزامی است.',
-            'action.in'       => 'تصمیم باید approve یا reject باشد.',
+            'action.in' => 'تصمیم باید approve یا reject باشد.',
         ];
     }
 }

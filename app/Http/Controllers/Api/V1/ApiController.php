@@ -11,7 +11,7 @@ abstract class ApiController extends Controller
     {
         $response = [
             'success' => true,
-            'data'    => $data,
+            'data' => $data,
             'message' => $message,
         ];
 
@@ -27,8 +27,8 @@ abstract class ApiController extends Controller
         return response()->json([
             'success' => false,
             'message' => $message,
-            'errors'  => $errors,
-            'code'    => $code,
+            'errors' => $errors,
+            'code' => $code,
         ], $status);
     }
 

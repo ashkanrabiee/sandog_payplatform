@@ -36,7 +36,7 @@ class CycleController extends ApiController
         $winner = $this->lotteryService->runLottery($cycle, $request->user());
 
         return $this->success([
-            'cycle'  => new CycleResource($cycle->fresh()->load('winner')),
+            'cycle' => new CycleResource($cycle->fresh()->load('winner')),
             'winner' => new UserResource($winner),
         ], 'قرعه‌کشی انجام شد و برنده مشخص شد');
     }
@@ -49,7 +49,7 @@ class CycleController extends ApiController
         $winner = $this->lotteryService->manualSelectWinner($cycle, $winner, $request->user());
 
         return $this->success([
-            'cycle'  => new CycleResource($cycle->fresh()->load('winner')),
+            'cycle' => new CycleResource($cycle->fresh()->load('winner')),
             'winner' => new UserResource($winner),
         ], 'برنده به صورت دستی انتخاب شد');
     }

@@ -69,16 +69,16 @@ class AdminController extends ApiController
         $this->ensureSuperAdmin($request);
 
         $analytics = [
-            'total_groups'        => Group::count(),
-            'active_groups'       => Group::where('status', GroupStatus::Active->value)->count(),
-            'completed_groups'    => Group::where('status', GroupStatus::Completed->value)->count(),
-            'total_users'         => User::count(),
-            'total_payments'      => Payment::count(),
-            'paid_payments'       => Payment::where('status', PaymentStatus::Paid->value)->count(),
-            'overdue_payments'    => Payment::where('status', PaymentStatus::Overdue->value)->count(),
+            'total_groups' => Group::count(),
+            'active_groups' => Group::where('status', GroupStatus::Active->value)->count(),
+            'completed_groups' => Group::where('status', GroupStatus::Completed->value)->count(),
+            'total_users' => User::count(),
+            'total_payments' => Payment::count(),
+            'paid_payments' => Payment::where('status', PaymentStatus::Paid->value)->count(),
+            'overdue_payments' => Payment::where('status', PaymentStatus::Overdue->value)->count(),
             'total_contributions' => (float) WalletTransaction::where('type', TransactionType::ContributionPayment->value)
                 ->where('direction', TransactionDirection::Debit->value)->sum('amount'),
-            'total_loans'         => (float) WalletTransaction::where('type', TransactionType::LoanReceived->value)
+            'total_loans' => (float) WalletTransaction::where('type', TransactionType::LoanReceived->value)
                 ->sum('amount'),
         ];
 

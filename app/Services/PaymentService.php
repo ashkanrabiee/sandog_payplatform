@@ -49,10 +49,10 @@ class PaymentService
                 : PaymentMethod::Wallet;
 
             $payment->update([
-                'status'         => PaymentStatus::Paid,
-                'paid_at'        => now(),
+                'status' => PaymentStatus::Paid,
+                'paid_at' => now(),
                 'payment_method' => $method,
-                'notes'          => $data['notes'] ?? $payment->notes,
+                'notes' => $data['notes'] ?? $payment->notes,
             ]);
 
             $this->walletService->recordTransaction(
@@ -109,8 +109,8 @@ class PaymentService
             $payment->update([
                 'confirmed_by' => $admin->id,
                 'confirmed_at' => now(),
-                'status'       => PaymentStatus::Paid,
-                'paid_at'      => $payment->paid_at ?? now(),
+                'status' => PaymentStatus::Paid,
+                'paid_at' => $payment->paid_at ?? now(),
             ]);
 
             $this->auditService->log('payment.confirmed', $payment, $admin, [

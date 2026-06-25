@@ -1,0 +1,216 @@
+{
+  "info": {
+    "name": "ROSCA Financial Platform API",
+    "description": "Rotating Savings & Credit Association (sandog) REST API. Set {{base_url}} and {{token}} variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:8000/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{token}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/register", "host": ["{{base_url}}"], "path": ["auth", "register"] },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "name", "value": "علی رضایی" },
+                { "key": "national_id", "value": "1234567890" },
+                { "key": "phone", "value": "09121234567" },
+                { "key": "email", "value": "ali@example.com" },
+                { "key": "password", "value": "password123" },
+                { "key": "password_confirmation", "value": "password123" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "email", "value": "ali@example.com" },
+                { "key": "password", "value": "password123" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Me",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/me", "host": ["{{base_url}}"], "path": ["auth", "me"] }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/auth/logout", "host": ["{{base_url}}"], "path": ["auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Groups",
+      "item": [
+        {
+          "name": "List Groups",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/groups", "host": ["{{base_url}}"], "path": ["groups"] } }
+        },
+        {
+          "name": "Create Group",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/groups", "host": ["{{base_url}}"], "path": ["groups"] },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "name", "value": "صندوق خانواده" },
+                { "key": "description", "value": "صندوق ماهانه" },
+                { "key": "capacity", "value": "3" },
+                { "key": "monthly_contribution", "value": "1000000" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Show Group",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/groups/1", "host": ["{{base_url}}"], "path": ["groups", "1"] } }
+        },
+        {
+          "name": "Update Group",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/groups/1", "host": ["{{base_url}}"], "path": ["groups", "1"] },
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "description", "value": "توضیح جدید" }] }
+          }
+        },
+        {
+          "name": "Join Request",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/groups/1/members", "host": ["{{base_url}}"], "path": ["groups", "1", "members"] } }
+        },
+        {
+          "name": "Approve / Reject Member",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/groups/1/members/2", "host": ["{{base_url}}"], "path": ["groups", "1", "members", "2"] },
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "action", "value": "approve" }] }
+          }
+        },
+        {
+          "name": "Group Cycles",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/groups/1/cycles", "host": ["{{base_url}}"], "path": ["groups", "1", "cycles"] } }
+        }
+      ]
+    },
+    {
+      "name": "Cycles",
+      "item": [
+        {
+          "name": "Start First Cycle",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/groups/1/cycles/start", "host": ["{{base_url}}"], "path": ["groups", "1", "cycles", "start"] } }
+        },
+        {
+          "name": "Run Lottery",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/cycles/1/winner/lottery", "host": ["{{base_url}}"], "path": ["cycles", "1", "winner", "lottery"] } }
+        },
+        {
+          "name": "Manual Winner",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/cycles/1/winner/manual", "host": ["{{base_url}}"], "path": ["cycles", "1", "winner", "manual"] },
+            "body": { "mode": "urlencoded", "urlencoded": [{ "key": "user_id", "value": "2" }] }
+          }
+        },
+        {
+          "name": "Eligible Winners",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/cycles/1/eligible-winners", "host": ["{{base_url}}"], "path": ["cycles", "1", "eligible-winners"] } }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Cycle Payments",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/cycles/1/payments", "host": ["{{base_url}}"], "path": ["cycles", "1", "payments"] } }
+        },
+        {
+          "name": "Pay",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/payments/1/pay", "host": ["{{base_url}}"], "path": ["payments", "1", "pay"] },
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                { "key": "payment_method", "value": "wallet" },
+                { "key": "idempotency_key", "value": "unique-key-123" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Confirm Payment",
+          "request": { "method": "POST", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/payments/1/confirm", "host": ["{{base_url}}"], "path": ["payments", "1", "confirm"] } }
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "Balance",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/wallet/balance", "host": ["{{base_url}}"], "path": ["wallet", "balance"] } }
+        },
+        {
+          "name": "Ledger",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/wallet/ledger", "host": ["{{base_url}}"], "path": ["wallet", "ledger"] } }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Users",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/admin/users", "host": ["{{base_url}}"], "path": ["admin", "users"] } }
+        },
+        {
+          "name": "Groups",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/admin/groups", "host": ["{{base_url}}"], "path": ["admin", "groups"] } }
+        },
+        {
+          "name": "Audit Logs",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/admin/audit-logs", "host": ["{{base_url}}"], "path": ["admin", "audit-logs"] } }
+        },
+        {
+          "name": "Analytics Overview",
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": { "raw": "{{base_url}}/admin/analytics/overview", "host": ["{{base_url}}"], "path": ["admin", "analytics", "overview"] } }
+        }
+      ]
+    }
+  ]
+}

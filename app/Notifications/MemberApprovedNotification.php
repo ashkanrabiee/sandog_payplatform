@@ -34,10 +34,10 @@ class MemberApprovedNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'       => 'member_approved',
-            'group_id'   => $this->group->id,
+            'type' => 'member_approved',
+            'group_id' => $this->group->id,
             'group_name' => $this->group->name,
-            'message'    => "عضویت شما در گروه {$this->group->name} تأیید شد.",
+            'message' => "عضویت شما در گروه {$this->group->name} تأیید شد.",
         ];
     }
 }

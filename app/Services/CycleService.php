@@ -11,6 +11,7 @@ use App\Exceptions\CycleException;
 use App\Models\Cycle;
 use App\Models\Group;
 use App\Models\Payment;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -39,17 +40,17 @@ class CycleService
             $group->update(['status' => GroupStatus::Active]);
 
             $cycle = Cycle::create([
-                'group_id'     => $group->id,
+                'group_id' => $group->id,
                 'cycle_number' => 1,
-                'status'       => CycleStatus::Active,
-                'started_at'   => now(),
+                'status' => CycleStatus::Active,
+                'started_at' => now(),
             ]);
 
             $this->createPaymentsForCycle($cycle, $group);
 
             $this->auditService->log('cycle.started', $cycle, null, [
                 'cycle_number' => 1,
-                'group_id'     => $group->id,
+                'group_id' => $group->id,
             ]);
 
             CycleStarted::dispatch($cycle);
@@ -76,7 +77,7 @@ class CycleService
             }
 
             $cycle->update([
-                'status'   => CycleStatus::Completed,
+                'status' => CycleStatus::Completed,
                 'ended_at' => now(),
             ]);
 
@@ -113,17 +114,17 @@ class CycleService
             $nextNumber = (int) Cycle::where('group_id', $group->id)->max('cycle_number') + 1;
 
             $cycle = Cycle::create([
-                'group_id'     => $group->id,
+                'group_id' => $group->id,
                 'cycle_number' => $nextNumber,
-                'status'       => CycleStatus::Active,
-                'started_at'   => now(),
+                'status' => CycleStatus::Active,
+                'started_at' => now(),
             ]);
 
             $this->createPaymentsForCycle($cycle, $group);
 
             $this->auditService->log('cycle.started', $cycle, null, [
                 'cycle_number' => $nextNumber,
-                'group_id'     => $group->id,
+                'group_id' => $group->id,
             ]);
 
             CycleStarted::dispatch($cycle);
@@ -136,7 +137,7 @@ class CycleService
      * Members who have NOT won any previous cycle and have no overdue payment
      * in the current cycle.
      *
-     * @return Collection<int, \App\Models\User>
+     * @return Collection<int, User>
      */
     public function getEligibleWinners(Cycle $cycle): Collection
     {
@@ -173,12 +174,12 @@ class CycleService
 
         foreach ($members as $member) {
             Payment::create([
-                'cycle_id'        => $cycle->id,
-                'user_id'         => $member->user_id,
-                'group_id'        => $group->id,
-                'amount'          => $group->monthly_contribution,
-                'due_date'        => $dueDate,
-                'status'          => PaymentStatus::Pending,
+                'cycle_id' => $cycle->id,
+                'user_id' => $member->user_id,
+                'group_id' => $group->id,
+                'amount' => $group->monthly_contribution,
+                'due_date' => $dueDate,
+                'status' => PaymentStatus::Pending,
                 'idempotency_key' => (string) Str::uuid(),
             ]);
         }

@@ -26,15 +26,15 @@ class AuditService
         ?array $newSnapshot = null
     ): AuditLog {
         return AuditLog::create([
-            'user_id'      => $actor?->id,
-            'action'       => $action,
-            'entity_type'  => $entity::class,
-            'entity_id'    => $entity->getKey(),
+            'user_id' => $actor?->id,
+            'action' => $action,
+            'entity_type' => $entity::class,
+            'entity_id' => $entity->getKey(),
             'old_snapshot' => $oldSnapshot,
             'new_snapshot' => $newSnapshot,
-            'ip_address'   => $this->resolveIp(),
-            'user_agent'   => $this->resolveUserAgent(),
-            'metadata'     => $metadata,
+            'ip_address' => $this->resolveIp(),
+            'user_agent' => $this->resolveUserAgent(),
+            'metadata' => $metadata,
         ]);
     }
 

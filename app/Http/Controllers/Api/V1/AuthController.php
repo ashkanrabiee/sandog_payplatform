@@ -25,7 +25,7 @@ class AuthController extends ApiController
         $result = $this->authService->login($request->validated());
 
         return $this->success([
-            'user'  => new UserResource($result['user']),
+            'user' => new UserResource($result['user']),
             'token' => $result['token'],
         ], 'ورود با موفقیت انجام شد');
     }

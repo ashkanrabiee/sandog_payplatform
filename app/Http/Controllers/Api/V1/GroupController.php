@@ -58,7 +58,7 @@ class GroupController extends ApiController
 
         return $this->created([
             'group_member_id' => $member->id,
-            'status'          => $member->status->value,
+            'status' => $member->status->value,
         ], 'درخواست عضویت ثبت شد');
     }
 
@@ -75,7 +75,7 @@ class GroupController extends ApiController
 
         return $this->success([
             'group_member_id' => $member->id,
-            'status'          => $member->status->value,
+            'status' => $member->status->value,
         ], 'وضعیت عضویت بروزرسانی شد');
     }
 

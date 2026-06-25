@@ -35,12 +35,12 @@ class WinnerAnnouncedNotification extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'         => 'winner_announced',
-            'cycle_id'     => $this->cycle->id,
+            'type' => 'winner_announced',
+            'cycle_id' => $this->cycle->id,
             'cycle_number' => $this->cycle->cycle_number,
-            'winner_id'    => $this->winner->id,
-            'winner_name'  => $this->winner->name,
-            'message'      => "برنده دوره {$this->cycle->cycle_number}: {$this->winner->name}",
+            'winner_id' => $this->winner->id,
+            'winner_name' => $this->winner->name,
+            'message' => "برنده دوره {$this->cycle->cycle_number}: {$this->winner->name}",
         ];
     }
 }

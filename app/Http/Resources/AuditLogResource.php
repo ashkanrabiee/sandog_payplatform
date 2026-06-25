@@ -17,16 +17,16 @@ class AuditLogResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id'           => $this->id,
-            'user_id'      => $this->user_id,
-            'action'       => $this->action,
-            'entity_type'  => $this->entity_type,
-            'entity_id'    => $this->entity_id,
+            'id' => $this->id,
+            'user_id' => $this->user_id,
+            'action' => $this->action,
+            'entity_type' => $this->entity_type,
+            'entity_id' => $this->entity_id,
             'old_snapshot' => $this->old_snapshot,
             'new_snapshot' => $this->new_snapshot,
-            'ip_address'   => $this->ip_address,
-            'metadata'     => $this->metadata,
-            'created_at'   => $this->created_at?->toIso8601String(),
+            'ip_address' => $this->ip_address,
+            'metadata' => $this->metadata,
+            'created_at' => $this->created_at?->toIso8601String(),
         ];
     }
 }

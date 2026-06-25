@@ -7,7 +7,6 @@ use App\Enums\TransactionType;
 use App\Models\Group;
 use App\Models\User;
 use App\Models\WalletTransaction;
-use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -37,16 +36,16 @@ class WalletService
             $balanceAfter = $lastBalance + $delta;
 
             return WalletTransaction::create([
-                'user_id'        => $user->id,
-                'group_id'       => $reference instanceof Group ? $reference->id : ($reference->group_id ?? null),
-                'type'           => $type,
-                'amount'         => $amount,
-                'direction'      => $direction,
-                'balance_after'  => $balanceAfter,
-                'reference_id'   => $reference->getKey(),
+                'user_id' => $user->id,
+                'group_id' => $reference instanceof Group ? $reference->id : ($reference->group_id ?? null),
+                'type' => $type,
+                'amount' => $amount,
+                'direction' => $direction,
+                'balance_after' => $balanceAfter,
+                'reference_id' => $reference->getKey(),
                 'reference_type' => $reference::class,
-                'description'    => $description,
-                'created_by'     => $actor->id,
+                'description' => $description,
+                'created_by' => $actor->id,
             ]);
         });
     }

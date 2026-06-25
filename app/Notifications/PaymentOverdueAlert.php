@@ -35,10 +35,10 @@ class PaymentOverdueAlert extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'       => 'payment_overdue_alert',
+            'type' => 'payment_overdue_alert',
             'payment_id' => $this->payment->id,
-            'amount'     => $this->payment->amount,
-            'message'    => 'قسط شما معوق شده است. لطفاً در اسرع وقت پرداخت کنید.',
+            'amount' => $this->payment->amount,
+            'message' => 'قسط شما معوق شده است. لطفاً در اسرع وقت پرداخت کنید.',
         ];
     }
 }

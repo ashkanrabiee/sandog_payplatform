@@ -17,9 +17,9 @@ class PayRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'payment_method'  => ['nullable', 'string', 'in:wallet,manual,bank_transfer'],
+            'payment_method' => ['nullable', 'string', 'in:wallet,manual,bank_transfer'],
             'idempotency_key' => ['nullable', 'string', 'max:64'],
-            'notes'           => ['nullable', 'string', 'max:1000'],
+            'notes' => ['nullable', 'string', 'max:1000'],
         ];
     }
 

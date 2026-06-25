@@ -27,11 +27,11 @@ class Cycle extends Model
     protected function casts(): array
     {
         return [
-            'cycle_number'            => 'integer',
-            'status'                  => CycleStatus::class,
-            'started_at'              => 'datetime',
-            'ended_at'                => 'datetime',
-            'winner_selected_at'      => 'datetime',
+            'cycle_number' => 'integer',
+            'status' => CycleStatus::class,
+            'started_at' => 'datetime',
+            'ended_at' => 'datetime',
+            'winner_selected_at' => 'datetime',
             'winner_selection_method' => WinnerSelectionMethod::class,
         ];
     }

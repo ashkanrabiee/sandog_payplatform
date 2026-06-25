@@ -28,7 +28,7 @@ class SelectWinnerRequest extends FormRequest
     {
         return [
             'user_id.required' => 'انتخاب برنده الزامی است.',
-            'user_id.exists'   => 'کاربر انتخاب‌شده یافت نشد.',
+            'user_id.exists' => 'کاربر انتخاب‌شده یافت نشد.',
         ];
     }
 }

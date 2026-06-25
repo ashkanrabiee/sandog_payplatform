@@ -23,8 +23,8 @@ class GroupMember extends Model
     protected function casts(): array
     {
         return [
-            'status'      => GroupMemberStatus::class,
-            'joined_at'   => 'datetime',
+            'status' => GroupMemberStatus::class,
+            'joined_at' => 'datetime',
             'approved_at' => 'datetime',
         ];
     }

@@ -31,7 +31,7 @@ class GroupAdminMessage extends Notification
     public function toArray(object $notifiable): array
     {
         return [
-            'type'    => 'group_admin_message',
+            'type' => 'group_admin_message',
             'subject' => $this->subject,
             'message' => $this->body,
         ];

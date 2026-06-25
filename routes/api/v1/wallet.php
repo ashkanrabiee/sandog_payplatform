@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Api\V1\WalletController;
 use Illuminate\Support\Facades\Route;
 
-// Phase 6 — routes registered here are auth-protected via the parent middleware group
-Route::get('wallet/balance', fn () => null)->name('wallet.balance');
-Route::get('wallet/ledger', fn () => null)->name('wallet.ledger');
+Route::prefix('wallet')->name('wallet.')->group(function (): void {
+    Route::get('balance', [WalletController::class, 'balance'])->name('balance');
+    Route::get('ledger', [WalletController::class, 'ledger'])->name('ledger');
+});

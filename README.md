@@ -1,59 +1,183 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 🏗️ ROSCA Financial Platform (صندوق قرض‌الحسنه / گردشی)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A production-grade REST API for managing **Rotating Savings & Credit Associations (ROSCA)** — known in Persian as _sandog_. Members contribute a fixed monthly amount; each cycle one member receives the pooled loan, selected by lottery or manually, until every member has won exactly once.
 
-## About Laravel
+Built with **Laravel 12 · MySQL 8 · Sanctum · Pest**.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## ✨ Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- **Group lifecycle**: forming → active → completed, with immutable capacity once started.
+- **Cycle engine**: automatic per-cycle payment generation, eligibility rules, auto-advancing cycles.
+- **Lottery**: cryptographically secure (`random_int`) winner selection with pessimistic row locking to prevent race conditions.
+- **Payments**: idempotent recording (no duplicate charges), overdue tracking, admin confirmation.
+- **Wallet**: append-only, immutable ledger — balance is always derived, never stored.
+- **Audit trail**: every critical action logged immutably with before/after snapshots.
+- **Notifications**: database + mail channels, fully in Persian.
+- **Authorization**: role-based policies (super_admin, group_admin, member).
+- **Consistent JSON API** envelope with Persian messages.
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+## 📦 Requirements
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- PHP 8.2+
+- Composer
+- MySQL 8+ (SQLite is used for the test suite)
+- Node.js (only for the optional Vite frontend assets)
 
-## Laravel Sponsors
+---
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 🚀 Setup
 
-### Premium Partners
+```bash
+# 1. Install dependencies
+composer install
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+# 2. Environment
+cp .env.example .env
+php artisan key:generate
 
-## Contributing
+# 3. Configure your database in .env (DB_DATABASE, DB_USERNAME, DB_PASSWORD)
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# 4. Migrate
+php artisan migrate
 
-## Code of Conduct
+# 5. Serve
+php artisan serve
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+The API is now available at `http://localhost:8000/api/v1`.
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## 🧪 Testing
 
-## License
+The project uses **Pest** with an in-memory SQLite database.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+./vendor/bin/pest
+# or
+composer test
+```
+
+Tests are organised by phase under `tests/Feature/PhaseN/`, including a full end-to-end
+lifecycle scenario (`Phase8/FullLifecycleTest.php`).
+
+---
+
+## 🔑 Authentication
+
+All protected endpoints require a Sanctum bearer token.
+
+```bash
+# Register
+curl -X POST http://localhost:8000/api/v1/auth/register \
+  -H "Accept: application/json" \
+  -d 'name=علی&national_id=1234567890&phone=09121234567&email=ali@example.com&password=password123&password_confirmation=password123'
+
+# Login → returns { data: { user, token } }
+curl -X POST http://localhost:8000/api/v1/auth/login \
+  -H "Accept: application/json" \
+  -d 'email=ali@example.com&password=password123'
+
+# Use the token
+curl http://localhost:8000/api/v1/auth/me \
+  -H "Authorization: Bearer <TOKEN>" -H "Accept: application/json"
+```
+
+---
+
+## 📚 API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/v1/auth/register` | Register a new member |
+| POST | `/api/v1/auth/login` | Login, returns token |
+| POST | `/api/v1/auth/logout` | Revoke current token |
+| GET | `/api/v1/auth/me` | Current user |
+| GET | `/api/v1/groups` | List groups |
+| POST | `/api/v1/groups` | Create group (super_admin) |
+| GET | `/api/v1/groups/{group}` | Group detail |
+| PUT | `/api/v1/groups/{group}` | Update group |
+| POST | `/api/v1/groups/{group}/members` | Request to join |
+| PUT | `/api/v1/groups/{group}/members/{user}` | Approve / reject member |
+| GET | `/api/v1/groups/{group}/cycles` | List group cycles |
+| POST | `/api/v1/groups/{group}/cycles/start` | Start first cycle |
+| POST | `/api/v1/cycles/{cycle}/winner/lottery` | Run lottery |
+| POST | `/api/v1/cycles/{cycle}/winner/manual` | Manually select winner |
+| GET | `/api/v1/cycles/{cycle}/eligible-winners` | Eligible winners |
+| GET | `/api/v1/cycles/{cycle}/payments` | Cycle payments |
+| POST | `/api/v1/payments/{payment}/pay` | Pay a contribution |
+| POST | `/api/v1/payments/{payment}/confirm` | Confirm a payment (admin) |
+| GET | `/api/v1/wallet/balance` | Wallet balance |
+| GET | `/api/v1/wallet/ledger` | Wallet ledger |
+| GET | `/api/v1/admin/users` | All users (super_admin) |
+| GET | `/api/v1/admin/groups` | All groups (super_admin) |
+| GET | `/api/v1/admin/audit-logs` | Audit trail (super_admin) |
+| GET | `/api/v1/admin/analytics/overview` | Platform analytics (super_admin) |
+
+A ready-to-import **Postman collection** is available at [`docs/postman_collection.json`](docs/postman_collection.json).
+
+---
+
+## 📐 Response Format
+
+**Success:**
+```json
+{ "success": true, "data": {}, "message": "عملیات با موفقیت انجام شد", "meta": {} }
+```
+
+**Error:**
+```json
+{ "success": false, "message": "خطایی رخ داده است", "errors": {}, "code": "PAYMENT_ALREADY_EXISTS" }
+```
+
+---
+
+## ⏰ Scheduled Tasks
+
+```php
+Schedule::command('payments:mark-overdue')->dailyAt('00:05');
+Schedule::command('payments:send-reminders')->dailyAt('09:00');
+```
+
+Run the scheduler in production via a single cron entry:
+```
+* * * * * cd /path-to-project && php artisan schedule:run >> /dev/null 2>&1
+```
+
+---
+
+## 🏛️ Architecture
+
+See [`ARCHITECTURE.md`](ARCHITECTURE.md) for the cycle-engine design, concurrency model,
+and the immutable-ledger rationale.
+
+---
+
+## 🗂️ Project Structure
+
+```
+app/
+├── Console/Commands/   Scheduled commands (overdue, reminders)
+├── Enums/              PHP 8.1 backed enums for every status/type field
+├── Events/             Domain events (CycleStarted, WinnerSelected, ...)
+├── Exceptions/         RoscaException + domain exceptions
+├── Http/
+│   ├── Controllers/Api/V1/   Thin controllers
+│   ├── Requests/             FormRequests (Persian messages)
+│   └── Resources/            API Resources
+├── Listeners/          Event handlers (notification fan-out)
+├── Models/             Eloquent models
+├── Notifications/      Laravel notifications (db + mail)
+├── Policies/           Authorization policies
+└── Services/           All business logic
+```
+
+---
+
+## 📄 License
+
+MIT.

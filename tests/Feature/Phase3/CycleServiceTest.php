@@ -15,20 +15,6 @@ use Illuminate\Support\Facades\Event;
 
 uses(RefreshDatabase::class);
 
-function makeFormingGroup(int $capacity = 3, float $contribution = 1000000): Group
-{
-    $group = Group::factory()->withContribution($capacity, $contribution)->create();
-
-    User::factory()->count($capacity)->create()->each(function (User $user) use ($group): void {
-        GroupMember::factory()->approved()->create([
-            'group_id' => $group->id,
-            'user_id'  => $user->id,
-        ]);
-    });
-
-    return $group->fresh();
-}
-
 it('starts the first cycle and creates payments for all members', function (): void {
     Event::fake([CycleStarted::class]);
     $group = makeFormingGroup(3);
